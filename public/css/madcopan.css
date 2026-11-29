@@ -1,0 +1,42 @@
+:root { --rol: #3b4a7a; }
+.theme-pastor { --rol: #3b4a7a; }
+.theme-lider { --rol: #2f7d6b; }
+.theme-tesorero { --rol: #8a5a1f; }
+.theme-asistente { --rol: #7a3b6b; }
+
+html {
+    scroll-padding-top: 80px;
+}
+
+.bg-rol {
+    background-color: var(--rol);
+}
+
+.text-rol {
+    color: var(--rol);
+}
+
+.btn-rol {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--rol);
+    --bs-btn-border-color: var(--rol);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--rol);
+    --bs-btn-hover-border-color: var(--rol);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--rol);
+    --bs-btn-active-border-color: var(--rol);
+}
+
+.btn-rol:hover {
+    filter: brightness(0.9);
+}
+
+nav .nav-link {
+    --bs-nav-link-color: var(--bs-body-color);
+    --bs-nav-link-hover-color: var(--rol);
+}
+
+.login {
+    max-width: 400px;
+}
