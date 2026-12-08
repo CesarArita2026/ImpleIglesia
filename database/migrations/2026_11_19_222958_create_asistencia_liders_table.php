@@ -16,12 +16,12 @@ return new class extends Migration
             $table->foreignId('lider_id')
                 ->constrained('liders')
                 ->onDelete('cascade');
-            $table->foreignId('pastor_id')
+            $table->foreignId('pastor_id')->nullable()
                 ->constrained('pastors')
-                ->onDelete('cascade');
-            $table->foreignId('asistente_id')
+                ->nullOnDelete();
+            $table->foreignId('asistente_id')->nullable()
                 ->constrained('asistentes')
-                ->onDelete('cascade');
+                ->nullOnDelete();
             $table->string('asistencia');
             $table->date('fecha');
             $table->timestamps();

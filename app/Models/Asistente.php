@@ -10,28 +10,24 @@ class Asistente extends Model
         'nombre',
         'apellido',
         'telefono',
-        'contraseña',
-        'inventario_id',
-        'lider_id',
+        'contrasena',
+        'pastor_id',
     ];
 
-    public function inventarios()
-    {
-        return $this->belongsTo(Inventario::class);
-    }
+    protected $hidden = ['contrasena'];
 
-    public function liders()
+    public function pastor()
     {
-        return $this->belongsTo(Lider::class);
-    }
-
-    public function asistencia_liders()
-    {
-        return $this->hasMany(AsistenciaLider::class);
+        return $this->belongsTo(Pastor::class);
     }
 
     public function registro_familias()
     {
         return $this->hasMany(RegistroFamilia::class);
+    }
+
+    public function asistencia_liders()
+    {
+        return $this->hasMany(AsistenciaLider::class);
     }
 }

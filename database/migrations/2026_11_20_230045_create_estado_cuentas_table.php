@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('estado_cuentas', function (Blueprint $table) {
             $table->id();
-            $table->string('mes');
+            $table->string('mes')->unique();
+            $table->decimal('total', 12, 2)->default(0);
+            $table->decimal('diez_por_ciento', 12, 2)->default(0);
+            $table->date('fecha_reporte')->nullable();
             $table->timestamps();
         });
     }

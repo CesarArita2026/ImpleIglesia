@@ -8,6 +8,7 @@ class Billete extends Model
 {
     protected $fillable = [
         'nombre',
+        'valor',
     ];
 
     public function tipo_billetes()

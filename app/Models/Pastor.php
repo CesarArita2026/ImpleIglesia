@@ -10,21 +10,18 @@ class Pastor extends Model
         'nombre',
         'apellido',
         'telefono',
-        'contraseña',
+        'contrasena',
     ];
+
+    protected $hidden = ['contrasena'];
 
     public function tesoreros()
     {
         return $this->hasMany(Tesorero::class);
     }
 
-    public function asistencia_liders()
+    public function asistentes()
     {
-        return $this->hasMany(AsistenciaLider::class);
-    }
-
-    public function liders()
-    {
-        return $this->hasMany(Lider::class);
+        return $this->hasMany(Asistente::class);
     }
 }

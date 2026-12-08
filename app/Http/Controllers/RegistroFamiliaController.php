@@ -3,62 +3,76 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\RegistroFamilia;
 
 class RegistroFamiliaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $datosRegistroFamilia = RegistroFamilia::all();
+        return view('RegistroFamilia.index')->with('familias', $datosRegistroFamilia);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('RegistroFamilia.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'apellido' => 'required|max:255',
+            'fecha_registro' => 'required|date',
+        ]);
+
+        $familiaNuevo = new RegistroFamilia();
+        $familiaNuevo->apellido = $request->get('apellido');
+        $familiaNuevo->fecha_registro = $request->get('fecha_registro');
+        $familiaNuevo->asistente_id = session('usuario_id');
+        $familiaNuevo->save();
+        $volver = $request->get('volver', '/familias');
+        if (! str_starts_with($volver, '/') || str_starts_with($volver, '//')) {
+            $volver = '/familias';
+        }
+        return redirect($volver)->with('exito', 'Registro guardado correctamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        //
+        $verRegistroFamilia = RegistroFamilia::findOrFail($id);
+        return view('RegistroFamilia.details')->with('ver', $verRegistroFamilia);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        //
+        $datoRegistroFamilia = RegistroFamilia::findOrFail($id);
+        return view('RegistroFamilia.edit')->with('dato', $datoRegistroFamilia);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'apellido' => 'required|max:255',
+            'fecha_registro' => 'required|date',
+        ]);
+
+        $familiaActualizar = RegistroFamilia::findOrFail($id);
+        $familiaActualizar->apellido = $request->get('apellido');
+        $familiaActualizar->fecha_registro = $request->get('fecha_registro');
+        $familiaActualizar->save();
+        return redirect('/familias')->with('exito', 'Registro actualizado correctamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    public function verEliminar(string $id)
+    {
+        $eliminarRegistroFamilia = RegistroFamilia::findOrFail($id);
+        return view('RegistroFamilia.eliminar')->with('eliminado', $eliminarRegistroFamilia);
+    }
+
     public function destroy(string $id)
     {
-        //
+        $eliminar = RegistroFamilia::findOrFail($id);
+        $eliminar->delete();
+        return redirect('/familias')->with('exito', 'Registro eliminado correctamente.');
     }
 }

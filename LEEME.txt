@@ -1,0 +1,15 @@
+IMPLEIGLESIA - PROYECTO COMPLETO CON CRUD (sin la carpeta vendor)
+
+1. Descomprimir en C:\laragon\www\ImpleIglesia (si ya existe una, renombrarla antes a ImpleIglesia_vieja).
+2. Laragon: Iniciar todo (MySQL en verde, con root sin contraseña).
+3. En la terminal de Laragon:
+   cd C:\laragon\www\ImpleIglesia
+   composer install
+   php artisan migrate:fresh --seed
+   php artisan serve
+4. Abrir http://127.0.0.1:8000  ->  nombre: admin   contraseña: admin
+
+CRUD (index, create, details, edit, eliminar) por cada tabla:
+  /pastores  /lideres  /tesoreros  /asistentes  /familias  /asistencias
+  /aportes  /billetes  /estadocuentas  /inventarios  /utensilios  /tipobilletes
+Cada uno se abre con su rol (pastor, tesorero o asistente) desde el enlace "Administrar" de su panel.

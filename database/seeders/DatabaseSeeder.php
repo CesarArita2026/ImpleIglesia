@@ -2,24 +2,28 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Billete;
+use App\Models\Pastor;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Primer usuario: el pastor entra con admin / admin
+        Pastor::create([
+            'nombre' => 'admin',
+            'apellido' => 'admin',
+            'contrasena' => Hash::make('admin'),
         ]);
+
+        // Billetes en lempiras
+        foreach ([10, 20, 50, 100, 500] as $valor) {
+            Billete::create([
+                'nombre' => 'L ' . $valor,
+                'valor' => $valor,
+            ]);
+        }
     }
 }

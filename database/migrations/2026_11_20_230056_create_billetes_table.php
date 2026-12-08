@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('billetes', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
+            $table->unsignedInteger('valor')->unique();
             $table->timestamps();
         });
     }

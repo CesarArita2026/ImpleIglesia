@@ -5,7 +5,8 @@
     </a>
     @hasSection('panel')
         <div class="d-flex align-items-center gap-3 text-white">
-            <span class="d-none d-sm-inline">@yield('panel')</span>
+            <span class="d-none d-sm-inline">@yield('panel') · {{ session('usuario_nombre') }}</span>
+            <button type="button" class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#modal-contrasena">Contraseña</button>
             <form method="POST" action="{{ route('logout') }}" class="m-0">
                 @csrf
                 <button class="btn btn-light btn-sm">Cerrar sesión</button>

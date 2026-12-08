@@ -11,11 +11,6 @@ class Inventario extends Model
         'stock',
     ];
 
-    public function asistentes()
-    {
-        return $this->hasMany(Asistente::class);
-    }
-
     public function utensilios()
     {
         return $this->hasMany(Utensilio::class);

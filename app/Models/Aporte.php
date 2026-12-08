@@ -34,4 +34,17 @@ class Aporte extends Model
     {
         return $this->hasMany(TipoBillete::class);
     }
+
+    // Vuelve a calcular el total en lempiras con los billetes del aporte
+    public function recalcularTotal()
+    {
+        $total = 0;
+
+        foreach ($this->tipo_billetes()->with('billete')->get() as $fila) {
+            $total = $total + ($fila->cantidad_billetes * $fila->billete->valor);
+        }
+
+        $this->cantidad = $total;
+        $this->save();
+    }
 }

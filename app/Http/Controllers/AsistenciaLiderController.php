@@ -3,62 +3,78 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\AsistenciaLider;
+use App\Models\Lider;
 
 class AsistenciaLiderController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $datosAsistenciaLider = AsistenciaLider::all();
+        return view('AsistenciaLider.index')->with('asistencias', $datosAsistenciaLider);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('AsistenciaLider.create')->with('lideres', Lider::all());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'lider_id' => 'required|exists:liders,id',
+            'fecha' => 'required|date',
+        ]);
+
+        $asistenciaNuevo = new AsistenciaLider();
+        $asistenciaNuevo->lider_id = $request->get('lider_id');
+        $asistenciaNuevo->fecha = $request->get('fecha');
+        $asistenciaNuevo->asistente_id = session('usuario_id');
+        $asistenciaNuevo->asistencia = 'Presente';
+        $asistenciaNuevo->save();
+        $volver = $request->get('volver', '/asistencias');
+        if (! str_starts_with($volver, '/') || str_starts_with($volver, '//')) {
+            $volver = '/asistencias';
+        }
+        return redirect($volver)->with('exito', 'Registro guardado correctamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        //
+        $verAsistenciaLider = AsistenciaLider::findOrFail($id);
+        return view('AsistenciaLider.details')->with('ver', $verAsistenciaLider);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        //
+        $datoAsistenciaLider = AsistenciaLider::findOrFail($id);
+        return view('AsistenciaLider.edit')->with('dato', $datoAsistenciaLider)->with('lideres', Lider::all());
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'lider_id' => 'required|exists:liders,id',
+            'fecha' => 'required|date',
+        ]);
+
+        $asistenciaActualizar = AsistenciaLider::findOrFail($id);
+        $asistenciaActualizar->lider_id = $request->get('lider_id');
+        $asistenciaActualizar->fecha = $request->get('fecha');
+        $asistenciaActualizar->save();
+        return redirect('/asistencias')->with('exito', 'Registro actualizado correctamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    public function verEliminar(string $id)
+    {
+        $eliminarAsistenciaLider = AsistenciaLider::findOrFail($id);
+        return view('AsistenciaLider.eliminar')->with('eliminado', $eliminarAsistenciaLider);
+    }
+
     public function destroy(string $id)
     {
-        //
+        $eliminar = AsistenciaLider::findOrFail($id);
+        $eliminar->delete();
+        return redirect('/asistencias')->with('exito', 'Registro eliminado correctamente.');
     }
 }

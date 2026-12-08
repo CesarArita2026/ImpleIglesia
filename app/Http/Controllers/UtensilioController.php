@@ -3,62 +3,93 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Utensilio;
+use App\Models\Inventario;
 
 class UtensilioController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $datosUtensilio = Utensilio::all();
+        return view('Utensilio.index')->with('utensilios', $datosUtensilio);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('Utensilio.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nombre' => 'required|max:255',
+            'categoria' => 'required|max:255',
+            'descripcion' => 'nullable|max:255',
+            'stock' => 'required|integer|min:0',
+        ]);
+
+        $inventarioNuevo = new Inventario();
+        $inventarioNuevo->fecha_entrada = date('Y-m-d');
+        $inventarioNuevo->stock = $request->get('stock');
+        $inventarioNuevo->save();
+
+        $utensilioNuevo = new Utensilio();
+        $utensilioNuevo->inventario_id = $inventarioNuevo->id;
+        $utensilioNuevo->nombre = $request->get('nombre');
+        $utensilioNuevo->categoria = $request->get('categoria');
+        $utensilioNuevo->descripcion = $request->get('descripcion');
+        $utensilioNuevo->save();
+        $volver = $request->get('volver', '/utensilios');
+        if (! str_starts_with($volver, '/') || str_starts_with($volver, '//')) {
+            $volver = '/utensilios';
+        }
+        return redirect($volver)->with('exito', 'Registro guardado correctamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        //
+        $verUtensilio = Utensilio::findOrFail($id);
+        return view('Utensilio.details')->with('ver', $verUtensilio);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        //
+        $datoUtensilio = Utensilio::findOrFail($id);
+        return view('Utensilio.edit')->with('dato', $datoUtensilio);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'nombre' => 'required|max:255',
+            'categoria' => 'required|max:255',
+            'descripcion' => 'nullable|max:255',
+            'stock' => 'required|integer|min:0',
+        ]);
+
+        $utensilioActualizar = Utensilio::findOrFail($id);
+        $utensilioActualizar->nombre = $request->get('nombre');
+        $utensilioActualizar->categoria = $request->get('categoria');
+        $utensilioActualizar->descripcion = $request->get('descripcion');
+        $utensilioActualizar->save();
+        $inventarioActualizar = Inventario::findOrFail($utensilioActualizar->inventario_id);
+        $inventarioActualizar->stock = $request->get('stock');
+        $inventarioActualizar->save();
+        return redirect('/utensilios')->with('exito', 'Registro actualizado correctamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    public function verEliminar(string $id)
+    {
+        $eliminarUtensilio = Utensilio::findOrFail($id);
+        return view('Utensilio.eliminar')->with('eliminado', $eliminarUtensilio);
+    }
+
     public function destroy(string $id)
     {
-        //
+        $eliminar = Utensilio::findOrFail($id);
+        $inventario = $eliminar->inventario;
+        $eliminar->delete();
+        $inventario->delete();
+        return redirect('/utensilios')->with('exito', 'Registro eliminado correctamente.');
     }
 }

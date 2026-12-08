@@ -15,11 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nombre');
             $table->string('apellido');
-            $table->string('telefono');
-            $table->string('contraseña');
-            $table->foreignId('pastor_id')
-                ->constrained('pastors')
-                ->onDelete('cascade');
+            $table->string('telefono')->nullable();
             $table->timestamps();
         });
     }

@@ -10,9 +10,11 @@ class Tesorero extends Model
         'nombre',
         'apellido',
         'telefono',
-        'contraseña',
+        'contrasena',
         'pastor_id',
     ];
+
+    protected $hidden = ['contrasena'];
 
     public function pastor()
     {
